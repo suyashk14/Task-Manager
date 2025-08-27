@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Task Manager</h1>
+        <form action="/add" method="post">
+            <input type="text" name="content" placeholder="Enter new task" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <ul>
+            {% for task in tasks %}
+            <li class="{{ 'done' if task.completed else '' }}">
+                {{ task.content }}
+                <a href="/complete/{{ task.id }}">✅</a>
+                <a href="/delete/{{ task.id }}">🗑️</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
